@@ -1,169 +1,211 @@
-# MBA AI - Business Idea Analyzer
+# Multi-Agent Commerce OS
 
-A comprehensive AI-powered business analysis platform that transforms your business ideas into detailed, actionable insights through multiple specialized AI agents.
+An AI-powered **Multi-Agent Commerce Operating System** that uses specialized AI agents to automate and coordinate different parts of an e-commerce business.
+
+Instead of using one AI agent for everything, the platform gives each commerce function its own specialized agent while providing a central system to coordinate tasks, monitor activity, manage approvals, and analyze business operations.
 
 ## Features
 
-- **Multi-Stage Analysis**: Your business idea goes through 6 specialized AI agents:
-  1. **Problem Understanding Agent**: Analyzes and understands your core concept
-  2. **Requirements Gathering Agent**: Identifies key requirements and asks clarifying questions
-  3. **Solution Refinement Agent**: Refines the solution based on your requirements
-  4. **Technical Feasibility Agent**: Assesses technical viability and implementation requirements
-  5. **Market Research Agent**: Conducts market analysis and risk assessment (using Perplexity AI)
-  6. **Final Report Agent**: Generates comprehensive analysis report
+* **Specialized AI Agents**: Separate agents for Sales, Marketing, Inventory, Support, Pricing, Fulfillment, Finance, and Analytics.
+* **Agent Collaboration**: Agents can communicate, delegate tasks, and trigger actions across different commerce functions.
+* **Commerce Dashboard**: Monitor orders, revenue, customers, inventory alerts, campaigns, tasks, and agent activity from one place.
+* **Task Management**: Create, assign, monitor, and track tasks performed by individual agents.
+* **Human-in-the-Loop Approvals**: Require human approval for sensitive actions such as refunds, price changes, large campaigns, and financial operations.
+* **Tool-Based Execution**: Agents interact with external commerce systems through controlled tools and APIs.
+* **Activity & Audit Logs**: Track agent decisions, tool calls, execution results, and important commerce events.
+* **Analytics & Monitoring**: Monitor agent performance, business KPIs, execution status, AI usage, and operational activity.
 
-- **Real-time Progress Tracking**: Visual progress indicators show the status of each analysis stage
-- **Professional UI**: Clean, modern interface with infographics and smooth transitions
-- **Comprehensive Reports**: Detailed business analysis covering all aspects of your idea
+## Specialized Agents
+
+The platform currently organizes commerce operations around eight specialized agents:
+
+1. **Sales Agent** – Handles leads, customer follow-ups, sales activities, and pipeline analysis.
+2. **Marketing Agent** – Creates campaigns, segments audiences, generates content, and analyzes campaign performance.
+3. **Inventory Agent** – Monitors stock levels, detects low inventory, analyzes demand, and generates restocking recommendations.
+4. **Support Agent** – Handles customer queries, ticket classification, responses, routing, and escalation.
+5. **Pricing Agent** – Monitors competitors, analyzes margins, and provides pricing and promotion recommendations.
+6. **Fulfillment Agent** – Coordinates orders, shipments, delivery monitoring, and logistics operations.
+7. **Finance Agent** – Handles transaction analysis, reconciliation, revenue summaries, and financial reporting.
+8. **Analytics Agent** – Provides KPI monitoring, business reports, anomaly detection, and business insights.
+
+## How It Works
+
+A typical commerce workflow can move across multiple specialized agents:
+
+```text
+Customer places an order
+        ↓
+Fulfillment Agent
+        ↓
+Inventory Agent
+        ↓
+Check stock availability
+        ↓
+Fulfillment Agent
+        ↓
+Shipment coordination
+        ↓
+Support Agent
+        ↓
+Customer updates
+        ↓
+Analytics Agent
+        ↓
+Business insights
+```
+
+Agents can also collaborate with each other. For example, when the Inventory Agent detects critically low stock, it can notify the Marketing Agent to reduce promotions and inform the Sales Agent to adjust sales priorities.
+
+## Architecture
+
+```text
+                 Multi-Agent Commerce OS
+                          │
+                   Agent Orchestrator
+                          │
+        ┌─────────┬───────┼───────┬─────────┐
+        ↓         ↓       ↓       ↓         ↓
+      Sales   Marketing Inventory Support  Pricing
+        │         │       │       │         │
+        └─────────┴───────┼───────┴─────────┘
+                          ↓
+                Fulfillment / Finance
+                          ↓
+                     Analytics
+                          ↓
+              Commerce Integrations
+```
+
+The orchestration layer manages agent routing, planning, delegation, permissions, approvals, and execution.
 
 ## Technology Stack
 
-- **Frontend**: Next.js 15 with TypeScript and Tailwind CSS
-- **UI Components**: shadcn/ui component library
-- **AI Models**: OpenRouter (free models) and Perplexity AI
-- **Styling**: Tailwind CSS with gradient backgrounds and modern design
+* **Frontend**: Next.js, React, TypeScript
+* **Styling**: Tailwind CSS
+* **UI Components**: shadcn/ui
+* **Backend**: Next.js API routes or FastAPI
+* **AI Models**: OpenAI, Anthropic, Google Gemini, OpenRouter
+* **Database**: PostgreSQL
+* **Caching / State**: Redis
+* **Charts & Analytics**: Recharts or similar libraries
+
+Different agents can use different AI models depending on the task, cost, latency, and reasoning requirements.
+
+## Integrations
+
+The platform can connect AI agents with commerce systems such as:
+
+* Shopify
+* WooCommerce
+* Stripe
+* CRM platforms
+* Email providers
+* Shipping and logistics providers
+* Customer-support platforms
+* Analytics platforms
+* Advertising platforms
+
+Agents interact with these systems through controlled tools with defined permissions.
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ installed
-- API keys from OpenRouter and Perplexity AI
+* Node.js 18+
+* npm
+* Git
+* PostgreSQL (if required)
+* Redis (if required)
 
 ### Installation
 
 1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd mba-ai
-   ```
+
+```bash
+git clone <repository-url>
+cd multi-agent-commerce-os
+```
 
 2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+
+```bash
+npm install
+```
 
 3. **Set up environment variables**
-   ```bash
-   cp .env.example .env.local
-   ```
-   
-   Edit `.env.local` and add your API keys:
-   ```env
-   OPENROUTER_API_KEY=your_openrouter_api_key_here
-   PERPLEXITY_API_KEY=your_perplexity_api_key_here
-   NEXT_PUBLIC_APP_URL=http://localhost:3000
-   ```
 
-### Getting API Keys
+```bash
+cp .env.example .env.local
+```
 
-#### OpenRouter API Key
-1. Visit [OpenRouter.ai](https://openrouter.ai)
-2. Sign up for an account
-3. Go to API Keys section
-4. Generate a new API key
-5. Add it to your `.env.local` file
+Add the required API keys and database configuration to `.env.local`.
 
-#### Perplexity API Key
-1. Visit [Perplexity.ai](https://www.perplexity.ai)
-2. Sign up for an account
-3. Go to Settings → API
-4. Generate an API key
-5. Add it to your `.env.local` file
+4. **Start the development server**
 
-### Running the Application
+```bash
+npm run dev
+```
 
-1. **Start the development server**
-   ```bash
-   npm run dev
-   ```
+Open:
 
-2. **Open your browser**
-   Navigate to [http://localhost:3000](http://localhost:3000)
+```text
+http://localhost:3000
+```
 
-## Usage
+## Security
 
-1. **Enter Your Business Idea**: In the input field, describe your business idea, concept, or half-baked solution
-2. **Start Analysis**: Click the "Start Analysis" button to begin the multi-stage analysis
-3. **Monitor Progress**: Watch as your idea progresses through each analysis stage
-4. **Review Results**: Explore the comprehensive analysis results in the tabs below
+Because commerce agents may interact with customer, payment, inventory, and business data, the platform follows security principles such as:
 
-## AI Agents Configuration
+* Never committing API keys or secrets
+* Using environment variables or secret managers
+* Least-privilege permissions for agents
+* Validating tool inputs
+* Protecting sensitive financial operations
+* Redacting secrets from logs
+* Requiring approval for high-risk actions
 
-### Problem Understanding Agent
-- **Model**: Anthropic Claude 3.5 Sonnet
-- **Purpose**: Analyzes and understands the core business concept
-- **Focus**: Problem identification, target audience, value proposition
+## Roadmap
 
-### Requirements Gathering Agent
-- **Model**: OpenAI GPT-4o Mini
-- **Purpose**: Generates key questions to clarify requirements
-- **Focus**: Market, technical, timeline, and resource requirements
+### Phase 1 — Core Commerce OS
 
-### Solution Refinement Agent
-- **Model**: Anthropic Claude 3.5 Sonnet
-- **Purpose**: Refines the solution based on requirements
-- **Focus**: Enhanced solution design, implementation approach
+* [x] Agent Directory
+* [x] Agent status
+* [x] Specialized agent architecture
+* [ ] Agent execution engine
+* [ ] Task management
+* [ ] Audit trail
 
-### Technical Feasibility Agent
-- **Model**: Google Gemini Pro
-- **Purpose**: Assesses technical viability
-- **Focus**: Technology stack, architecture, implementation complexity
+### Phase 2 — Agent Collaboration
 
-### Market Research Agent
-- **Model**: Perplexity AI (Llama 3.1 Sonar)
-- **Purpose**: Conducts market analysis and research
-- **Focus**: Market size, competition, trends, risk assessment
+* [ ] Agent-to-agent communication
+* [ ] Task delegation
+* [ ] Shared context
+* [ ] Workflow orchestration
+* [ ] Retry and recovery
 
-### Final Report Agent
-- **Model**: Anthropic Claude 3.5 Sonnet
-- **Purpose**: Generates comprehensive final report
-- **Focus**: Synthesizes all analysis into actionable business insights
+### Phase 3 — Commerce Integrations
 
-## API Endpoints
+* [ ] Shopify
+* [ ] Stripe
+* [ ] CRM
+* [ ] Email
+* [ ] Shipping
+* [ ] Customer support
 
-The application uses the following API endpoints:
+### Phase 4 — Autonomous Operations
 
-- `POST /api/agents/problem-understanding` - Analyzes business idea
-- `POST /api/agents/requirements-gathering` - Generates requirements questions
-- `POST /api/agents/solution-refinement` - Refines the solution
-- `POST /api/agents/technical-feasibility` - Assesses technical feasibility
-- `POST /api/agents/market-research` - Conducts market research
-- `POST /api/agents/final-report` - Generates final report
+* [ ] Approval policies
+* [ ] Scheduled tasks
+* [ ] Event-driven agents
+* [ ] Cost monitoring
+* [ ] Agent performance analytics
 
-## Troubleshooting
+## Vision
 
-### Common Issues
+**Multi-Agent Commerce OS** aims to move e-commerce automation from isolated AI features toward a coordinated system of specialized autonomous agents.
 
-1. **API Key Errors**
-   - Ensure your API keys are correctly added to `.env.local`
-   - Verify that your API keys are active and have sufficient credits
+The long-term goal is a commerce operating layer where agents can:
 
-2. **Analysis Failures**
-   - Check your internet connection
-   - Verify API service status
-   - Review console logs for specific error messages
+**Observe → Reason → Collaborate → Execute → Report**
 
-3. **Build Errors**
-   - Ensure all dependencies are installed: `npm install`
-   - Check for TypeScript errors: `npm run lint`
-
-### Support
-
-If you encounter any issues:
-1. Check the console for error messages
-2. Verify your API keys are correct
-3. Ensure all dependencies are properly installed
-4. Review the troubleshooting section above
-
-## Contributing
-
-This project is designed to be a comprehensive business analysis tool. Feel free to suggest improvements or report issues.
-
-## License
-
-This project is for educational and demonstration purposes. Please ensure you comply with the terms of service of the AI providers used.
-
-## Disclaimer
-
-The analysis provided by this tool is for informational purposes only. Always consult with professional business advisors before making business decisions.
+across the entire e-commerce lifecycle.
